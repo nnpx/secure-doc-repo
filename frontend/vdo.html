@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doc Repo — Refined 8-Minute Storyboard</title>
+<style>
+  :root {
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
+    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-600: #0F6E56; --teal-800: #085041; --teal-900: #04342C;
+    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-600: #854F0B; --amber-800: #633806;
+    --red-50: #FCEBEB; --red-100: #F7C1C1; --red-600: #A32D2D; --red-800: #791F1F;
+    --purple-50: #EEEDFE; --purple-100: #CECBF6; --purple-600: #534AB7; --purple-800: #3C3489;
+    --green-50: #EAF3DE; --green-100: #C0DD97; --green-600: #3B6D11; --green-800: #27500A;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441;
+    --coral-50: #FAECE7; --coral-100: #F5C4B3; --coral-600: #993C1D; --coral-800: #712B13;
+    --font: -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: #f5f4ef;
+    color: #2c2c2a;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: #042C53;
+    color: #fff;
+    padding: 2.5rem 3rem 2rem;
+    border-bottom: 3px solid #185FA5;
+  }
+  .page-header h1 { font-size: 1.7rem; font-weight: 600; letter-spacing: -.5px; margin-bottom: .35rem; }
+  .page-header p { font-size: .9rem; opacity: .7; }
+  .header-meta { display: flex; gap: 1.5rem; margin-top: 1.2rem; flex-wrap: wrap; }
+  .hbadge {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .8rem;
+    letter-spacing: .3px;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1060px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  /* ── TIMELINE BAR ── */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 2rem;
+  }
+  .tl-seg {
+    border-radius: 6px;
+    padding: .6rem .5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    border: 1px solid transparent;
+  }
+  .tl-seg:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .tl-seg.active { border-color: var(--blue-600); box-shadow: 0 0 0 2px rgba(24,95,165,.2); }
+  .tl-seg .seg-letter { font-size: 1.1rem; font-weight: 700; display: block; }
+  .tl-seg .seg-time { font-size: .68rem; opacity: .75; display: block; margin-top: 2px; }
+  .tl-seg .seg-dur { font-size: .65rem; font-weight: 600; display: block; }
+  .seg-a { background: var(--blue-50); color: var(--blue-800); }
+  .seg-b { background: var(--teal-50); color: var(--teal-800); }
+  .seg-c { background: var(--amber-50); color: var(--amber-800); }
+  .seg-d { background: var(--purple-50); color: var(--purple-800); }
+  .seg-e { background: var(--coral-50); color: var(--coral-800); }
+  .seg-f { background: var(--green-50); color: var(--green-800); }
+  .seg-g { background: var(--gray-50); color: var(--gray-800); }
+
+  /* ── SEGMENT CARDS ── */
+  .seg-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e0ded8;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .seg-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .seg-header:hover { background: #fafaf7; }
+  .seg-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .seg-header-text { flex: 1; }
+  .seg-header-text h3 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+  .seg-header-text p { font-size: .8rem; color: var(--gray-600); }
+  .seg-timestamp {
+    font-family: var(--mono);
+    font-size: .78rem;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: 6px;
+    padding: 3px 10px;
+    color: var(--gray-600);
+    white-space: nowrap;
+  }
+  .chevron { color: var(--gray-400); font-size: .9rem; transition: transform .2s; }
+  .chevron.open { transform: rotate(180deg); }
+  .seg-body { padding: 0 1.4rem 1.4rem; display: none; }
+  .seg-body.open { display: block; }
+  .seg-divider { height: 1px; background: var(--gray-100); margin: 0 1.4rem 1.2rem; }
+
+  /* ── 2-COL LAYOUT INSIDE CARD ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:720px) { .two-col { grid-template-columns: 1fr; } .timeline-grid { grid-template-columns: repeat(4,1fr); } }
+
+  /* ── PANEL BLOCKS ── */
+  .panel {
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    font-size: .87rem;
+    line-height: 1.6;
+  }
+  .panel-label {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel-visual  { background: var(--blue-50); border: 1px solid var(--blue-100); color: var(--blue-900); }
+  .panel-visual .panel-label { color: var(--blue-600); }
+  .panel-script  { background: var(--gray-50); border: 1px solid var(--gray-100); color: var(--gray-800); }
+  .panel-script .panel-label { color: var(--gray-600); }
+  .panel-req { background: var(--green-50); border: 1px solid var(--green-100); color: var(--green-800); }
+  .panel-req .panel-label { color: var(--green-600); }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #1e2030;
+    color: #a9b1d6;
+    border-radius: 7px;
+    padding: .7rem 1rem;
+    font-family: var(--mono);
+    font-size: .78rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin-top: .6rem;
+  }
+  .code-hl { color: #7aa2f7; }
+  .code-str { color: #9ece6a; }
+  .code-kw { color: #bb9af7; }
+  .code-cm { color: #565f89; }
+
+  /* ── SCREEN MOCK ── */
+  .screen-mock {
+    border-radius: 8px;
+    border: 1px solid var(--gray-100);
+    overflow: hidden;
+    margin-top: .7rem;
+    font-size: .8rem;
+  }
+  .screen-bar {
+    background: #2c2c2a;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .screen-url {
+    background: #3d3d3a;
+    border-radius: 4px;
+    padding: 2px 8px;
+    color: #9c9a92;
+    font-size: .7rem;
+    margin-left: 6px;
+    font-family: var(--mono);
+  }
+  .screen-content { background: #fff; padding: .8rem 1rem; color: #2c2c2a; }
+
+  /* ── LOG PANEL ── */
+  .log-panel {
+    background: #0a0e1a;
+    border-radius: 7px;
+    padding: .7rem 1rem;
+    font-family: var(--mono);
+    font-size: .75rem;
+    margin-top: .5rem;
+    line-height: 1.7;
+  }
+  .log-ok  { color: #73daca; }
+  .log-err { color: #f7768e; }
+  .log-inf { color: #7aa2f7; }
+  .log-dim { color: #565f89; }
+
+  /* ── BANNERS ── */
+  .banner-denied {
+    background: var(--red-50);
+    border: 1.5px solid var(--red-600);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    color: var(--red-800);
+    font-size: .83rem;
+    font-weight: 500;
+    margin-top: .5rem;
+  }
+  .banner-ok {
+    background: var(--green-50);
+    border: 1.5px solid var(--green-600);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    color: var(--green-800);
+    font-size: .83rem;
+    font-weight: 500;
+    margin-top: .5rem;
+  }
+  .banner-warn {
+    background: var(--amber-50);
+    border: 1.5px solid var(--amber-600);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    color: var(--amber-800);
+    font-size: .83rem;
+    font-weight: 500;
+    margin-top: .5rem;
+  }
+
+  /* ── MATH BLOCK ── */
+  .math-block {
+    background: var(--purple-50);
+    border: 1px solid var(--purple-100);
+    border-radius: 8px;
+    padding: .8rem 1.1rem;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--purple-800);
+    line-height: 1.8;
+    margin-top: .6rem;
+  }
+  .math-block .mh { color: var(--purple-600); font-weight: 700; }
+
+  /* ── ARCH DIAGRAM ── */
+  .arch-table { width: 100%; border-collapse: collapse; margin-top: .7rem; font-size: .78rem; }
+  .arch-table th { background: var(--teal-50); color: var(--teal-800); padding: .4rem .8rem; text-align: left; font-size: .72rem; letter-spacing: .5px; border-bottom: 1px solid var(--teal-100); }
+  .arch-table td { padding: .3rem .8rem; vertical-align: top; color: var(--gray-800); border-bottom: 1px solid var(--gray-50); font-family: var(--mono); font-size: .75rem; }
+  .arch-table tr:last-child td { border-bottom: none; }
+  .arch-boundary {
+    border: 2px dashed var(--blue-600);
+    border-radius: 8px;
+    padding: .7rem 1rem;
+    margin-top: .7rem;
+    font-size: .8rem;
+    color: var(--blue-800);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ── TEST CASES ── */
+  .test-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e0ded8;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .test-header {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .9rem 1.2rem;
+    border-bottom: 1px solid var(--gray-100);
+    background: var(--gray-50);
+  }
+  .test-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem;
+    flex-shrink: 0;
+  }
+  .test-body { padding: 1rem 1.2rem; font-size: .87rem; }
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: .5rem;
+    line-height: 1.5;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: var(--gray-100);
+    color: var(--gray-800);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── DEFENSES ── */
+  .defense-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e0ded8;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: .8rem;
+  }
+  .defense-card h4 { font-size: .95rem; font-weight: 600; margin-bottom: .4rem; color: var(--gray-800); }
+  .def-limit {
+    background: var(--red-50);
+    border-left: 3px solid var(--red-600);
+    padding: .4rem .7rem;
+    border-radius: 0 5px 5px 0;
+    font-size: .82rem;
+    color: var(--red-800);
+    margin-bottom: .4rem;
+  }
+  .def-sol {
+    background: var(--green-50);
+    border-left: 3px solid var(--green-600);
+    padding: .4rem .7rem;
+    border-radius: 0 5px 5px 0;
+    font-size: .82rem;
+    color: var(--green-800);
+  }
+
+  /* ── LAYER STACK VIZ ── */
+  .layer-stack { margin-top: .7rem; }
+  .layer-row {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: 4px;
+  }
+  .layer-num {
+    width: 24px; height: 24px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .75rem;
+    flex-shrink: 0;
+  }
+  .layer-bar {
+    flex: 1;
+    padding: .35rem .9rem;
+    border-radius: 5px;
+    font-size: .8rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .layer-tech { font-family: var(--mono); font-size: .72rem; opacity: .8; }
+
+  kbd {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-400);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: var(--mono);
+    font-size: .75rem;
+    color: var(--gray-800);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--gray-400);
+    font-size: .8rem;
+    border-top: 1px solid var(--gray-100);
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Doc Repo — 8-Minute Video Storyboard</h1>
+  <p>Refined & Simplified · Zero-Knowledge + Chinese Wall Secure Document Repository</p>
+  <div class="header-meta">
+    <span class="hbadge">Course: Computer & Network Security</span>
+    <span class="hbadge">Duration: 8:00</span>
+    <span class="hbadge">Bonus: Manual RSA</span>
+    <span class="hbadge">FastAPI · React · Brewer-Nash</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PART 1: STRUCTURAL OVERVIEW -->
+  <div class="section-label">Part 1 — Structural Overview</div>
+
+  <div class="timeline-grid">
+    <div class="tl-seg seg-a" onclick="toggleSeg('a')">
+      <span class="seg-letter">A</span>
+      <span class="seg-time">0:00 – 0:45</span>
+      <span class="seg-dur">45 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Hook & Problem</div>
+    </div>
+    <div class="tl-seg seg-b" onclick="toggleSeg('b')">
+      <span class="seg-letter">B</span>
+      <span class="seg-time">0:45 – 1:45</span>
+      <span class="seg-dur">60 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Architecture</div>
+    </div>
+    <div class="tl-seg seg-c" onclick="toggleSeg('c')">
+      <span class="seg-letter">C</span>
+      <span class="seg-time">1:45 – 3:15</span>
+      <span class="seg-dur">90 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Manual RSA ★</div>
+    </div>
+    <div class="tl-seg seg-d" onclick="toggleSeg('d')">
+      <span class="seg-letter">D</span>
+      <span class="seg-time">3:15 – 4:30</span>
+      <span class="seg-dur">75 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Zero-Knowledge</div>
+    </div>
+    <div class="tl-seg seg-e" onclick="toggleSeg('e')">
+      <span class="seg-letter">E</span>
+      <span class="seg-time">4:30 – 6:15</span>
+      <span class="seg-dur">105 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Chinese Wall Demo</div>
+    </div>
+    <div class="tl-seg seg-f" onclick="toggleSeg('f')">
+      <span class="seg-letter">F</span>
+      <span class="seg-time">6:15 – 7:15</span>
+      <span class="seg-dur">60 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Integrity & Auth</div>
+    </div>
+    <div class="tl-seg seg-g" onclick="toggleSeg('g')">
+      <span class="seg-letter">G</span>
+      <span class="seg-time">7:15 – 8:00</span>
+      <span class="seg-dur">45 sec</span>
+      <div style="font-size:.65rem;margin-top:3px;opacity:.8;">Conclusion</div>
+    </div>
+  </div>
+
+  <!-- PART 2: SEGMENTS -->
+  <div class="section-label">Part 2 — Detailed Storyboard & Script</div>
+
+  <!-- SEGMENT A -->
+  <div class="seg-card" id="card-a">
+    <div class="seg-header" onclick="toggleSeg('a')">
+      <div class="seg-icon seg-a">A</div>
+      <div class="seg-header-text">
+        <h3>Hook & Problem Statement</h3>
+        <p>Establish the real-world threat model · motivate the project</p>
+      </div>
+      <span class="seg-timestamp">0:00 – 0:45</span>
+      <span class="chevron" id="chev-a">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body open" id="body-a">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Split View</div>
+            Show the Doc Repo login screen (<kbd>localhost:5173</kbd>) on the left. On the right, show a static slide with the threat model below.
+            <div class="screen-mock">
+              <div class="screen-bar">
+                <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+                <div class="screen-url">localhost:5173 · Doc Repo</div>
+              </div>
+              <div class="screen-content">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.8rem;">
+                  <div style="padding:.5rem;border:1px solid #e0ded8;border-radius:6px;">
+                    <b>Doc Repo</b><br><span style="color:#888;font-size:.75rem;">Login</span>
+                  </div>
+                  <div style="padding:.5rem;background:#f9f8f5;border-radius:6px;font-family:monospace;font-size:.72rem;line-height:1.7;">
+                    <b>Threat Model</b><br>
+                    Provider: Consulting Firm<br>
+                    Client A: Apple (Tech)<br>
+                    Client B: Samsung (Tech)<br>
+                    Client C: Goldman Sachs (Fin)<br>
+                    Risk: Data cross-contamination
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "A consulting firm serves Apple, Samsung, and Goldman Sachs simultaneously — each trusting it with confidential documents. Two distinct failure modes exist: a rogue server administrator reading stored files, and a consultant crossing a conflict-of-interest boundary. Doc Repo eliminates both — not through policy alone, but through <b>mathematical enforcement</b>."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Satisfies <b>Usefulness</b> and <b>Technical Challenge</b> criteria — frames the project as solving a real legal and ethical obligation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT B -->
+  <div class="seg-card" id="card-b">
+    <div class="seg-header" onclick="toggleSeg('b')">
+      <div class="seg-icon seg-b">B</div>
+      <div class="seg-header-text">
+        <h3>System Architecture</h3>
+        <p>Two-domain separation · schema-level Zero-Knowledge guarantee</p>
+      </div>
+      <span class="seg-timestamp">0:45 – 1:45</span>
+      <span class="chevron" id="chev-b">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-b">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Architecture Slide</div>
+            Display the two-column architecture table. Draw a dashed boundary labelled "Private key NEVER crosses this line" between Client and Server columns.
+            <table class="arch-table">
+              <tr><th>CLIENT (React + Vite)</th><th>SERVER (FastAPI + SQLite)</th></tr>
+              <tr><td>crypto_engine.js<br>├ Manual RSA (BigInt)<br>├ AES-GCM 128-bit<br>└ SHA-256 Integrity</td><td>main.py (Routes)<br>security_logic.py<br>└ Brewer-Nash Engine</td></tr>
+              <tr><td>AuthContext.jsx<br>Dashboard.jsx</td><td>models.py<br>User: public_key only<br>AccessLog, FileMetadata</td></tr>
+            </table>
+            <div class="arch-boundary">⟵ Private key NEVER crosses this boundary ⟶</div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "The system has two separated security domains. The browser is the exclusive cryptographic sandbox — all encryption, decryption, and key generation happen here before anything is transmitted. The backend handles access control and storage, but is architecturally incapable of decryption. Notice the User model: it has a <b>public_key</b> column and <b>no private_key column</b>. This is not a configuration choice — it is a schema-level guarantee."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Satisfies <b>Confidentiality</b> objective and <b>Architectural Design</b> under the access control framework.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT C -->
+  <div class="seg-card" id="card-c">
+    <div class="seg-header" onclick="toggleSeg('c')">
+      <div class="seg-icon seg-c">C</div>
+      <div class="seg-header-text">
+        <h3>Manual RSA Deep-Dive <span style="color:var(--amber-600);font-size:.8rem;font-weight:600;">★ Bonus</span></h3>
+        <p>BigInt primality · Miller-Rabin · Extended Euclidean · square-and-multiply</p>
+      </div>
+      <span class="seg-timestamp">1:45 – 3:15</span>
+      <span class="chevron" id="chev-c">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-c">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Code Editor</div>
+            Open <kbd>frontend/src/utils/crypto_engine.js</kbd>. Highlight these five functions in sequence:
+            <ol style="margin:.5rem 0 .5rem 1.2rem;font-size:.82rem;line-height:1.9;">
+              <li><kbd>generatePrime(130)</kbd> — prime generation</li>
+              <li><kbd>isPrime(n, k=40)</kbd> — Miller-Rabin loop</li>
+              <li><kbd>modInverse(e, phi)</kbd> — Extended Euclidean</li>
+              <li><kbd>power(base, exp, mod)</kbd> — square-and-multiply</li>
+              <li><kbd>generateRSAKeypair()</kbd> — top-level export</li>
+            </ol>
+            Then show the math on screen or narrate:
+            <div class="math-block">
+              <span class="mh">p</span> ≈ 130-bit prime (Miller-Rabin, k=40)<br>
+              <span class="mh">q</span> ≈ 130-bit prime (Miller-Rabin, k=40)<br>
+              <span class="mh">n</span> = p × q  →  ~260-bit modulus<br>
+              <span class="mh">e</span> = 65537  (Fermat prime, 2¹⁶ + 1)<br>
+              <span class="mh">d</span> = e⁻¹ mod φ(n)  via Ext. Euclidean<br>
+              <span class="mh">c</span> = m<sup>e</sup> mod n  via square-and-multiply
+            </div>
+            Also run in browser console to confirm 260-bit modulus:
+            <div class="code-block">
+              <span class="code-kw">const</span> keys = <span class="code-hl">generateRSAKeypair</span>();<br>
+              console.<span class="code-hl">log</span>(<span class="code-str">"n bits:"</span>,<br>
+              &nbsp;&nbsp;BigInt(keys.publicKey.n).<span class="code-hl">toString</span>(<span class="code-str">2</span>).length);<br>
+              <span class="code-cm">// Expected: ~260</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "RSA is implemented manually in JavaScript using the native <b>BigInt</b> type. This is necessary because JavaScript's standard Number is a 64-bit IEEE 754 float — it loses precision for integers above 2⁵³. RSA operates on numbers hundreds of bits long, so every arithmetic operation must use BigInt.<br><br>
+            Key generation selects two 130-bit primes using a probabilistic <b>Miller-Rabin</b> test with 40 witness rounds — giving a composite-passing probability of at most 4⁻⁴⁰, effectively zero. The 260-bit modulus is a deliberate choice: large enough to wrap a 128-bit AES key without overflow, fast enough for a browser demo.<br><br>
+            The public exponent is fixed at 65537 — a Fermat prime. Its binary form (a 1, sixteen zeros, then a 1) minimises multiplications during exponentiation. The private exponent is computed via the <b>Extended Euclidean Algorithm</b>. All exponentiation uses <b>square-and-multiply</b>, running in O(log e) time."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Directly satisfies the <b>Bonus RSA</b> requirement — manual key generation, modular exponentiation, and Extended Euclidean Algorithm all demonstrated. Also satisfies <b>Technical Challenge</b>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT D -->
+  <div class="seg-card" id="card-d">
+    <div class="seg-header" onclick="toggleSeg('d')">
+      <div class="seg-icon seg-d">D</div>
+      <div class="seg-header-text">
+        <h3>Hybrid Encryption Flow & Zero-Knowledge Proof</h3>
+        <p>Live upload · ciphertext inspection · mathematical incapability</p>
+      </div>
+      <span class="seg-timestamp">3:15 – 4:30</span>
+      <span class="chevron" id="chev-d">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-d">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Live Demo</div>
+            Perform a file upload as user "Alice" in the running application:
+            <ol style="margin:.5rem 0 .5rem 1.2rem;font-size:.82rem;line-height:1.9;">
+              <li>Log in as Alice · select <kbd>apple_secrets.txt</kbd></li>
+              <li>Choose "Apple (Conflict Class: Tech)" · click <b>Secure & Transmit</b></li>
+              <li>Show the system log panel output</li>
+              <li>Split screen: browser left · terminal right</li>
+              <li>Run <kbd>xxd backend/uploads/apple_secrets.txt.enc | head -5</kbd> — show pure hex</li>
+              <li>Run <kbd>sqlite3 backend/database.db "SELECT id, filename, wrapped_key FROM files;"</kbd> — show large integer, no plaintext</li>
+            </ol>
+            <div class="log-panel">
+              <span class="log-inf">→</span> Generating AES-GCM session key...<br>
+              <span class="log-inf">→</span> Encrypting file locally (browser only)...<br>
+              <span class="log-inf">→</span> Wrapping AES key with RSA public key...<br>
+              <span class="log-inf">→</span> Computing SHA-256 over ciphertext...<br>
+              <span class="log-ok">✅ Vault Secured! File ID: 1 | SHA-256: a3f9c2...</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "During an upload, the browser generates a fresh 128-bit AES-GCM session key. It encrypts the file with this key and a random 12-byte IV. It then applies the RSA public key operation — c = mᵉ mod n — to wrap the key. Only then does it compute a SHA-256 hash over the encrypted blob and transmit the package.<br><br>
+            Look at what the server received: an <b>.enc file</b> that is indistinguishable from random bytes. In the database, <b>wrapped_key</b> is a large integer — the RSA ciphertext of the AES key. There is no plaintext. There is no AES key. There is no private key. A database administrator with full read access <b>cannot recover this document</b>. This is the Zero-Knowledge guarantee — a mathematical property of the architecture."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Satisfies <b>Confidentiality</b> and the <b>Zero-Knowledge Architecture</b> requirement. Demonstrates Novelty through a schema-enforced trust boundary.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT E -->
+  <div class="seg-card" id="card-e">
+    <div class="seg-header" onclick="toggleSeg('e')">
+      <div class="seg-icon seg-e">E</div>
+      <div class="seg-header-text">
+        <h3>Chinese Wall Live Demo</h3>
+        <p>Brewer-Nash MAC · four use cases · dynamic access history</p>
+      </div>
+      <span class="seg-timestamp">4:30 – 6:15</span>
+      <span class="chevron" id="chev-e">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-e">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — 4 Use Cases (keep log panel visible)</div>
+
+            <div style="margin-bottom:.6rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:3px;">USE CASE 1 — Normal Download (30 sec)</div>
+              Alice downloads the Apple file she uploaded. Show the integrity check log.
+              <div class="banner-ok">✅ Integrity Verified. Unwrapping AES Key with RSA...</div>
+            </div>
+
+            <div style="margin-bottom:.6rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:3px;">USE CASE 2 — Read Block (25 sec)</div>
+              Alice (bound to Apple/Tech) attempts to download a Samsung file.
+              <div class="banner-denied">🛑 ACCESS DENIED — Chinese Wall Policy Violation<br>Conflict of Interest: You are bound to Apple.</div>
+              Then show DevTools → Network: <kbd>403 Forbidden</kbd> with JSON detail.
+            </div>
+
+            <div style="margin-bottom:.6rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:3px;">USE CASE 3 — Write Block (20 sec)</div>
+              Alice attempts to upload a file tagged as Samsung.
+              <div class="banner-denied">🚨 Upload Error: Upload Blocked by Security Policy</div>
+              Show terminal: <kbd>ls backend/uploads/</kbd> — confirm no Samsung file was written.
+            </div>
+
+            <div>
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:3px;">USE CASE 4 — Cross-Class Permitted (20 sec)</div>
+              Alice requests a Goldman Sachs (Finance) file. Access is granted.
+              <div class="banner-ok">✅ Access Granted — Goldman Sachs (Finance) · No conflict detected.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "The Chinese Wall — formally, the <b>Brewer-Nash Mandatory Access Control model</b> — is the second security pillar. Unlike role-based access control, which assigns static permissions, Brewer-Nash is <b>dynamic</b>: a user's access rights change based on their history.<br><br>
+            Every access is recorded to the <b>AccessLog</b> table. When a request arrives, <kbd>_evaluate_wall()</kbd> in security_logic.py queries the user's full history and checks whether the target company shares a ConflictClass with any previously accessed company. If so, it returns HTTP 403.<br><br>
+            Use Case 2: Alice accessed Apple — Tech class. Samsung is also Tech class, different company. The wall fires immediately. The 403 body says 'You are bound to Apple' — not a generic denial, but a precise conflict statement.<br><br>
+            Use Case 3 is subtler: the write check runs on upload as well. Alice cannot write to Samsung, preventing write-side contamination.<br><br>
+            Use Case 4 shows correct scoping. Goldman Sachs is Finance class — no overlap with Alice's Tech history. Access is granted. The wall is precisely scoped."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Directly satisfies <b>Access Control</b> — subjects, objects, operations all demonstrated. Demonstrates <b>Novelty</b> through simultaneous enforcement of two independent security models.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT F -->
+  <div class="seg-card" id="card-f">
+    <div class="seg-header" onclick="toggleSeg('f')">
+      <div class="seg-icon seg-f">F</div>
+      <div class="seg-header-text">
+        <h3>Integrity Verification & Authentication</h3>
+        <p>SHA-256 tamper detection · Bearer token · IDOR prevention</p>
+      </div>
+      <span class="seg-timestamp">6:15 – 7:15</span>
+      <span class="chevron" id="chev-f">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-f">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Two Tests</div>
+
+            <div style="margin-bottom:.8rem;">
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:4px;">INTEGRITY TEST — Tamper one byte in terminal:</div>
+              <div class="code-block">printf '\xFF' | dd of=backend/uploads/test_document.txt.enc \<br>&nbsp;&nbsp;bs=1 seek=50 conv=notrunc 2>/dev/null</div>
+              Return to browser · click Decrypt:
+              <div class="banner-denied" style="margin-top:.4rem;">🛑 Data Corruption Detected — SHA-256 Mismatch!<br>The file on the server has been tampered with.</div>
+              Point out: the download dialog never appears — decryption aborted before the private key was used.
+            </div>
+
+            <div>
+              <div style="font-size:.75rem;font-weight:600;color:var(--gray-600);margin-bottom:4px;">AUTH TEST — DevTools → Network tab:</div>
+              Show <kbd>Authorization: Bearer Alice</kbd> on the download request header. Briefly show <kbd>get_current_user()</kbd> in main.py — explain IDOR prevention.
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "Data integrity is enforced through SHA-256. Before transmission, the frontend hashes the <b>encrypted blob</b> — not the plaintext — and stores it. On download, the client re-hashes the received blob and compares. I've altered one byte to simulate a storage-layer tampering attack. The hash mismatch is detected client-side and decryption is aborted.<br><br>
+            Authentication operates at two independent layers. At the network layer, every request must include a Bearer token. The <kbd>get_current_user()</kbd> function resolves this token to a verified User record, preventing <b>Insecure Direct Object Reference</b> attacks — an attacker cannot simply enumerate file IDs.<br><br>
+            At the cryptographic layer, even a valid Bearer token is insufficient: decryption requires the user's RSA private key, which exists only in the browser and never leaves the client. A network-level session hijack does <b>not</b> translate to document access."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Directly satisfies <b>Integrity</b> and <b>Authentication</b> objectives. Covers all three security objectives: Confidentiality, Integrity, Authentication.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT G -->
+  <div class="seg-card" id="card-g">
+    <div class="seg-header" onclick="toggleSeg('g')">
+      <div class="seg-icon seg-g">G</div>
+      <div class="seg-header-text">
+        <h3>Conclusion & Technical Defenses</h3>
+        <p>Security layer stack · limitations · production-grade solutions</p>
+      </div>
+      <span class="seg-timestamp">7:15 – 8:00</span>
+      <span class="chevron" id="chev-g">▾</span>
+    </div>
+    <div class="seg-divider"></div>
+    <div class="seg-body" id="body-g">
+      <div class="two-col">
+        <div>
+          <div class="panel panel-visual">
+            <div class="panel-label">🖥 Screen — Security Layer Stack</div>
+            Show architecture diagram from Segment B, now annotated with all four layers:
+            <div class="layer-stack">
+              <div class="layer-row">
+                <div class="layer-num" style="background:var(--teal-100);color:var(--teal-800);">4</div>
+                <div class="layer-bar" style="background:var(--teal-50);color:var(--teal-800);border:1px solid var(--teal-100);">
+                  Chinese Wall (Brewer-Nash)
+                  <span class="layer-tech">Access Control</span>
+                </div>
+              </div>
+              <div class="layer-row">
+                <div class="layer-num" style="background:var(--blue-100);color:var(--blue-800);">3</div>
+                <div class="layer-bar" style="background:var(--blue-50);color:var(--blue-800);border:1px solid var(--blue-100);">
+                  AES-GCM 128-bit
+                  <span class="layer-tech">Confidentiality</span>
+                </div>
+              </div>
+              <div class="layer-row">
+                <div class="layer-num" style="background:var(--purple-100);color:var(--purple-800);">2</div>
+                <div class="layer-bar" style="background:var(--purple-50);color:var(--purple-800);border:1px solid var(--purple-100);">
+                  Manual RSA (260-bit)
+                  <span class="layer-tech">Key Wrapping</span>
+                </div>
+              </div>
+              <div class="layer-row">
+                <div class="layer-num" style="background:var(--green-100);color:var(--green-800);">1</div>
+                <div class="layer-bar" style="background:var(--green-50);color:var(--green-800);border:1px solid var(--green-100);">
+                  SHA-256 + Bearer Token
+                  <span class="layer-tech">Integrity + Auth</span>
+                </div>
+              </div>
+            </div>
+            <div class="arch-boundary" style="margin-top:.7rem;">Zero-Knowledge Property: Server holds only ciphertext.</div>
+          </div>
+        </div>
+        <div>
+          <div class="panel panel-script">
+            <div class="panel-label">🎙 Script</div>
+            "To summarize: Doc Repo implements four independent security layers — mandatory access control via Brewer-Nash, confidentiality via AES-GCM, key management via manual RSA, and integrity plus authentication via SHA-256 and token-based authorization.<br><br>
+            We want to be transparent about one limitation in this prototype: the RSA private key is stored in localStorage. In production, this is vulnerable to XSS exfiltration. The correct model — used by Bitwarden and ProtonMail — is a <b>Master Password Vault</b>: a KDF such as PBKDF2 or Argon2 derives an encryption key from the user's master password. The private key is AES-encrypted under this derived key before storage, and decrypted only in application memory during an active session. The rest of our cryptographic pipeline requires no changes to adopt this model.<br><br>
+            Thank you."
+          </div>
+          <div class="panel panel-req" style="margin-top:.7rem;">
+            <div class="panel-label">✅ Requirement Hit</div>
+            Satisfies <b>Persuasiveness</b> — explicitly acknowledges limitations and proposes production-grade solutions, demonstrating engineering maturity. Reinforces <b>Technical Challenge</b>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3: TEST CASES -->
+  <div class="section-label">Part 3 — Critical Test Cases</div>
+
+  <!-- Test 1 -->
+  <div class="test-card">
+    <div class="test-header">
+      <div class="test-num" style="background:var(--blue-100);color:var(--blue-800);">1</div>
+      <div>
+        <div style="font-weight:600;font-size:.95rem;">The Zero-Knowledge Proof</div>
+        <div style="font-size:.78rem;color:var(--gray-600);">Server holds only ciphertext and a wrapped key — never plaintext</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div style="font-size:.8rem;color:var(--gray-600);margin-bottom:.5rem;">Setup: Fresh database (<kbd>seed_db.py</kbd>). Application running.</div>
+      <ul class="step-list">
+        <li>Register as "Alice" — watch browser console: <kbd>"Generating RSA Keys... This might take a second."</kbd></li>
+        <li>Upload <kbd>test_document.txt</kbd> tagged to Apple. Wait for "✅ Vault Secured" log.</li>
+        <li>Split screen: browser left, terminal right.</li>
+        <li>Run <kbd>ls -la backend/uploads/</kbd> — show the <kbd>.enc</kbd> file exists.</li>
+        <li>Run <kbd>xxd backend/uploads/test_document.txt.enc | head -5</kbd> — show pure hex, no readable text.</li>
+        <li>Run <kbd>sqlite3 backend/database.db "SELECT id, filename, wrapped_key, file_hash FROM files;"</kbd> — show large integer and 64-char hex hash. No plaintext column.</li>
+      </ul>
+      <div style="margin-top:.7rem;font-size:.82rem;color:var(--gray-600);font-style:italic;">
+        Narration: "Every artifact the server holds — the file blob, the wrapped key, the hash — is a product of cryptographic operations performed entirely in the browser. The server is a secure relay, not a trusted party."
+      </div>
+    </div>
+  </div>
+
+  <!-- Test 2 -->
+  <div class="test-card">
+    <div class="test-header">
+      <div class="test-num" style="background:var(--coral-100);color:var(--coral-800);">2</div>
+      <div>
+        <div style="font-weight:600;font-size:.95rem;">The Brewer-Nash Read/Write Block</div>
+        <div style="font-size:.78rem;color:var(--gray-600);">Apple access blocks Samsung · Goldman Sachs permitted</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div style="font-size:.8rem;color:var(--gray-600);margin-bottom:.5rem;">Setup: Alice has already accessed Apple (from Test 1). AccessLog entry exists.</div>
+      <div style="font-weight:600;font-size:.8rem;margin-bottom:.3rem;">Read Block:</div>
+      <ul class="step-list">
+        <li>Attempt to download Samsung file ID 2 (pre-seeded). Click "Extract File."</li>
+        <li>Show the red ACCESS DENIED banner.</li>
+        <li>Open DevTools → Network: show <kbd>403 Forbidden</kbd> and JSON body <kbd>{"detail": "Conflict of Interest: You are bound to Apple."}</kbd></li>
+      </ul>
+      <div style="font-weight:600;font-size:.8rem;margin:.5rem 0 .3rem;">Write Block:</div>
+      <ul class="step-list">
+        <li>Change dropdown to "Samsung (Conflict Class: Tech)." Select a file. Click "Secure & Transmit."</li>
+        <li>Show <kbd>🚨 Upload Error: Upload Blocked by Security Policy</kbd> in log.</li>
+        <li>Run <kbd>ls backend/uploads/</kbd> — confirm no Samsung file was written. 403 fired before <kbd>shutil.copyfileobj</kbd> was called.</li>
+      </ul>
+      <div style="font-weight:600;font-size:.8rem;margin:.5rem 0 .3rem;">Cross-Class Permitted:</div>
+      <ul class="step-list">
+        <li>Change dropdown to "Goldman Sachs (Conflict Class: Finance)." Download file ID 3.</li>
+        <li>Show access is granted — Finance class has no overlap with Tech history.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Test 3 -->
+  <div class="test-card">
+    <div class="test-header">
+      <div class="test-num" style="background:var(--amber-100);color:var(--amber-800);">3</div>
+      <div>
+        <div style="font-weight:600;font-size:.95rem;">The Manual RSA Math</div>
+        <div style="font-size:.78rem;color:var(--gray-600);">130-bit primes · 260-bit modulus · verifiable in browser console</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div style="font-size:.8rem;color:var(--gray-600);margin-bottom:.5rem;">Setup: Open <kbd>frontend/src/utils/crypto_engine.js</kbd> in editor with line numbers visible.</div>
+      <ul class="step-list">
+        <li>Show <kbd>generatePrime(130)</kbd> — point out <kbd>BigInt(1) &lt;&lt; BigInt(130)</kbd> starting value.</li>
+        <li>Show <kbd>isPrime(n, k=40)</kbd> — point out the <kbd>for (let i = 0; i &lt; k; i++)</kbd> loop with 40 witness rounds.</li>
+        <li>Show <kbd>generateRSAKeypair()</kbd> — highlight <kbd>n = p * q</kbd>, <kbd>phi = (p-1)*(q-1)</kbd>, <kbd>e = BigInt(65537)</kbd>, <kbd>d = modInverse(e, phi)</kbd>.</li>
+        <li>Open browser console and run the verification snippet:</li>
+      </ul>
+      <div class="code-block">
+        <span class="code-kw">const</span> keys = <span class="code-hl">generateRSAKeypair</span>();<br>
+        console.<span class="code-hl">log</span>(<span class="code-str">"n bit length:"</span>,<br>
+        &nbsp;&nbsp;BigInt(keys.publicKey.n).<span class="code-hl">toString</span>(<span class="code-str">2</span>).length);<br>
+        <span class="code-cm">// Output: ~260 — safely holds a 128-bit AES key</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test 4 -->
+  <div class="test-card">
+    <div class="test-header">
+      <div class="test-num" style="background:var(--red-100);color:var(--red-800);">4</div>
+      <div>
+        <div style="font-weight:600;font-size:.95rem;">The Integrity Check — Tampering Simulation</div>
+        <div style="font-size:.78rem;color:var(--gray-600);">Corrupt one byte server-side · SHA-256 mismatch alert fires</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div style="font-size:.8rem;color:var(--gray-600);margin-bottom:.5rem;">Setup: Alice has a successfully uploaded file (from Test 1). Note SHA-256 prefix in log.</div>
+      <ul class="step-list">
+        <li>Note the file's SHA-256 hash from the system log (e.g., <kbd>SHA-256: a3f9c2d1e8...</kbd>).</li>
+        <li>In terminal, corrupt one byte of the stored file:</li>
+      </ul>
+      <div class="code-block">printf '\xFF' | dd of=backend/uploads/test_document.txt.enc \<br>&nbsp;&nbsp;bs=1 seek=50 conv=notrunc 2>/dev/null</div>
+      <ul class="step-list" style="margin-top:.5rem;">
+        <li>Return to browser. Click "↓ Decrypt" next to the file in the Vault Ledger.</li>
+        <li>Show the red banner:</li>
+      </ul>
+      <div class="banner-denied" style="margin:.4rem 0;">🛑 DATA CORRUPTION DETECTED — SHA-256 Mismatch!<br>The file on the server has been tampered with.</div>
+      <ul class="step-list">
+        <li>Emphasise: the download dialog never appears — decryption was aborted before the private key was used.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PART 4: DEFENSES -->
+  <div class="section-label">Part 4 — Technical Defenses for the Conclusion</div>
+
+  <div style="font-size:.85rem;color:var(--gray-600);margin-bottom:1rem;">
+    Prepared responses for professor questions. Format: acknowledge limitation honestly → why it was acceptable → production-grade solution.
+  </div>
+
+  <div class="defense-card">
+    <h4>Defense 1 — localStorage Key Storage</h4>
+    <div class="def-limit">Limitation: Private key in localStorage is vulnerable to XSS exfiltration in production.</div>
+    <div class="def-sol">Solution: Master Password Vault pattern — a KDF (PBKDF2 at 600,000 iterations min, or Argon2id for GPU resistance) derives a key from the master password. The private key is AES-encrypted under this derived key before storage. Decrypted key exists only in application memory during an active session — same model as Bitwarden and ProtonMail. No other code changes required.</div>
+  </div>
+
+  <div class="defense-card">
+    <h4>Defense 2 — RSA Key Size (260-bit Modulus)</h4>
+    <div class="def-limit">Limitation: 260-bit modulus is cryptographically trivial — breakable by modern factoring in seconds.</div>
+    <div class="def-sol">Solution: The goal was demonstrating a correct manual RSA implementation, not production-grade key strength. 260-bit safely wraps a 128-bit AES key without overflow while keeping browser key generation under one second. Upgrading to 2048-bit requires changing one constant: <kbd>generatePrime(130)</kbd> → <kbd>generatePrime(1024)</kbd>. The algorithm is correct at any bit size.</div>
+  </div>
+
+  <div class="defense-card">
+    <h4>Defense 3 — Bearer Token Authentication</h4>
+    <div class="def-limit">Limitation: Bearer &lt;username&gt; token is a simplified demo mechanism, not production-safe.</div>
+    <div class="def-sol">Solution: Production deployment would use signed JWTs with short expiry and refresh token rotation, or session cookies with HttpOnly and Secure flags. The <kbd>get_current_user()</kbd> function is architecturally isolated — replacing the token parsing logic with JWT verification requires no changes to the Chinese Wall or cryptographic layers.</div>
+  </div>
+
+  <div class="defense-card">
+    <h4>Defense 4 — Brewer-Nash History Scope</h4>
+    <div class="def-limit">Limitation: No mechanism to reset access history. Binding is permanent within the system.</div>
+    <div class="def-sol">Solution: This is a conservative and correct implementation of the strict Brewer-Nash simple security property for a prototype. The real model allows "sanitized objects" as traversal channels under supervision. A production system with an administrative role could implement supervised history expiration or conflict class restructuring — documented in the report as a known extension point.</div>
+  </div>
+
+</div>
+
+<div class="footer">Doc Repo · Computer & Network Security · Mini Project Storyboard — Refined Version</div>
+
+<script>
+  function toggleSeg(id) {
+    const body = document.getElementById('body-' + id);
+    const chev = document.getElementById('chev-' + id);
+    const tl   = document.querySelector('.tl-seg.seg-' + id);
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chev.classList.toggle('open', !isOpen);
+    if (tl) tl.classList.toggle('active', !isOpen);
+  }
+  // Start with A open
+  document.querySelector('.tl-seg.seg-a').classList.add('active');
+</script>
+</body>
+</html>
