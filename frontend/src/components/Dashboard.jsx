@@ -59,7 +59,7 @@ export default function Dashboard() {
             formData.append('company_id', selectedCompany);
             formData.append('wrapped_key', wrappedKey);
             formData.append('file_hash', fileHash);
-            formData.append('file', encryptedBlob, selectedFile.name);
+            formData.append('file', encryptedBlob, selectedFile.name + ".enc");
 
 
             const response = await fetch(`${API_URL}/upload`, {
@@ -205,7 +205,7 @@ export default function Dashboard() {
                         <h3 style={{ margin: '0 0 25px 0', color: '#1a1a1a', borderBottom: '2px solid #eef2f6', paddingBottom: '15px' }}>🔒 Encrypt & Upload</h3>
                         <form onSubmit={handleUpload} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                             <div>
-                                <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '600', color: '#333' }}>Target Target Company</label>
+                                <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '600', color: '#333' }}>Target Company</label>
                                 <select
                                     value={selectedCompany}
                                     onChange={(e) => setSelectedCompany(Number(e.target.value))}

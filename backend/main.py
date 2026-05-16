@@ -148,12 +148,8 @@ def download_file(
     """
     # 1. Run the Chinese Wall Check using the verified identity
     allowed, message = security_logic.check_chinese_wall(db, current_user.id, file_id)
-    
     if not allowed:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, 
-            detail=message
-        )
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=message)
 
     # 2. Log the access
     file = db.query(models.FileMetadata).filter(models.FileMetadata.id == file_id).first()
